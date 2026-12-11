@@ -1,4 +1,4 @@
-version: 2
+version: 2.1
 jobs:
   build:
     # Ref: https://mmhaskell.com/blog/2018/4/25/dockerizing-our-haskell-app
@@ -59,7 +59,7 @@ jobs:
     steps:
     - checkout:
         path: ~/project
-    - add-ssh-keys:
+    - add_ssh_keys:
         fingerprints:
           - "SHA256:CAud8872TXYYGZdr+Bi5JzX9016uh0cJ91Q43HhjKwg"
     - run: apt update
@@ -73,7 +73,6 @@ jobs:
         STACK_LOCAL_INSTALL_PATH=dummy make -W site -W dummy/site -e deploy
 
 workflows:
-  version: 2
   build_and_deploy:
     jobs:
       - build
