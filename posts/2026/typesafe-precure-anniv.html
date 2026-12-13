@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="タイプセーフプリキュア！ v0.1.0.0 から 10年の月日が流れました">
+    
+      <meta name="author" content="YAMAMOTO Yuji">
+    
+    <link rel="alternate" type="application/atom+xml" title="Haskell-jp Blog" href="https://haskell.jp/blog/feed.xml" />
+    <link rel="icon" href="https://haskell.jp/img/favicon.png" />
+
+    <!-- OGP Settings -->
+    <meta property="og:title" content="タイプセーフプリキュア！ v0.1.0.0 から 10年の月日が流れました - Haskell-jp" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="/posts/2026/typesafe-precure-anniv.html" />
+    <meta property="og:image" content="https://haskell.jp/blog/img/logo-square.png" />
+    <meta property="og:site_name" content="Haskell-jp Blog" />
+    <meta property="og:description" content="---この記事は[Haskell Advent Calendar 2026](https://qiita.com/advent-calendar/2026/haskell)の11日目の記事です&lt;small&gt;（残念ながら12月11日に出すことは出来ませんでしたが！）&lt;/small&gt;。ふと気付けば、私が[2016年12月11日に「タイプセーフプリキュア！」のバージョン 0.1." />
+
+    <!-- Twitter Card Settings -->
+    <meta name="twitter:card" content="summary" />
+
+    
+
+    <title>タイプセーフプリキュア！ v0.1.0.0 から 10年の月日が流れました - Haskell-jp</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="../../css/bootstrap.css" rel="stylesheet">
+    <!-- <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <!-- Pandoc syntax highlighting CSS -->
+    <link href="../../css/syntax.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="../../css/clean-blog.css" rel="stylesheet">
+
+    <!-- Our original CSS -->
+    <link href="../../css/style.css" rel="stylesheet">
+
+    <!-- Custom Fonts -->
+    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+        <div class="container">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="https://haskell.jp"><img src="../../img/logo.svg"></a>
+            </div>
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li>
+                        <a href="../../posts/about_us.html">About</a>
+                    </li>
+                    <li>
+                        <a href="../../">Blog</a>
+                    </li>
+                    <li>
+                        <a href="https://haskell.jp/signin-slack.html">Slack Team</a>
+                    </li>
+                    <li>
+                        <a href="https://www.reddit.com/r/haskell_jp/">Reddit</a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/haskell-jp/community/blob/master/GRC.md">GRC</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    
+    <!-- Page Header -->
+    <header class="intro-header" style="background-image: url('../img/background.png'); background-color: #F3DFBC;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    
+                    <div lang="ja" class="post-heading">
+                    
+                        <div class="jumbotron page-header-jumbotron">
+                            <h1>タイプセーフプリキュア！ v0.1.0.0 から 10年の月日が流れました</h1>
+                            <h2 class="subheading"></h2><span class="meta">Posted by <a href="http://the.igreque.info/">YAMAMOTO Yuji(@igrep)</a> on December 13, 2026</span>
+                            <div class="text-right" style="margin-top: 2em;">
+                                <a class="btn btn-primary" href="https://github.com/haskell-jp/blog#%E8%A8%98%E4%BA%8B%E3%82%92%E6%8A%95%E7%A8%BF%E3%81%97%E3%81%9F%E3%81%84%E5%A0%B4%E5%90%88" role="button">
+                                    投稿したい方はこちら
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    
+<article lang="ja">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-offset-2 col-lg-8 col-md-offset-1 col-md-10">
+                <ul class="social-buttons">
+                    <li><div>
+                        <a href="https://twitter.com/share" class="twitter-share-button">Tweet</a>
+                        <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+                    </div></li>
+                    <li><div>
+                        <script type="text/javascript">
+                            reddit_target = "haskell_jp";
+                            reddit_title  = document.title;
+                        </script>
+                        <script type="text/javascript" src="//www.redditstatic.com/button/button1.js"></script>
+                    </div></li>
+                    <li><div>
+                        <a data-pocket-label="pocket" data-pocket-count="horizontal" class="pocket-btn" data-lang="en"></a>
+                        <script type="text/javascript">!function(d,i){if(!d.getElementById(i)){var j=d.createElement("script");j.id=i;j.src="https://widgets.getpocket.com/v1/j/btn.js?v=1";var w=d.getElementById(i);d.body.appendChild(j);}}(document,"pocket-btn-js");</script>
+                    </div></li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div id="md-post-content" class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+              <hr />
+<p>この記事は<a href="https://qiita.com/advent-calendar/2026/haskell"><span class="ascii">Haskell Advent Calendar 2026</span></a>の<span class="ascii">11</span>日目の記事です<small>（残念ながら<span class="ascii">12</span>月<span class="ascii">11</span>日に出すことは出来ませんでしたが！）</small>。</p>
+<p>ふと気付けば、私が<a href="https://hackage.haskell.org/package/typesafe-precure-0.1.0.0"><span class="ascii">2016</span>年<span class="ascii">12</span>月<span class="ascii">11</span>日に「タイプセーフプリキュア！」のバージョン <span class="ascii">0.1.0.0</span>をリリース</a>してから<span class="ascii">10</span>年が経ちました<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>。というわけでこの記事ではこの<span class="ascii">10</span>年間におけるプリキュアの設定の変化や、それらを「タイプセーフプリキュア！」がどのように表現することで対応してきたか振り返ってみたいと思います。</p>
+<p>なお、「タイプセーフプリキュアってなに？」という方は<a href="https://zenn.dev/igrep/articles/2022-10-precure">【非プログラマー向け】今更ながら「タイプセーフプリキュア！」はじめプリキュア実装について紹介</a>をご覧ください。</p>
+<div id="table-of-contents-outer">
+<div id="table-of-contents">
+<div class="table-of-contents-title">
+Contents
+</div>
+<ul>
+<li><a href="#魔法つかいプリキュアまで-v0.1.0.0-基礎作り" title="魔法つかいプリキュアまで-v0.1.0.0-基礎作り">「魔法つかいプリキュア！」まで<span class="ascii">: v0.1.0.0</span> 基礎作り</a></li>
+<li><a href="#スタートゥインクルプリキュア-装着したりしなかったり" title="スタートゥインクルプリキュア-装着したりしなかったり">「スター☆トゥインクルプリキュア」 装着したりしなかったり</a></li>
+<li><a href="#トロピカルジュプリキュア-v0.8.0.1-毎回変わる台詞への対応" title="トロピカルジュプリキュア-v0.8.0.1-毎回変わる台詞への対応">「トロピカル～ジュ！プリキュア」 <span class="ascii">v0.8.0.1</span> 毎回変わる台詞への対応</a></li>
+<li><a href="#名探偵プリキュア-v0.13.0.1-型としても値としても別名を名乗れる-viewpatterns" title="名探偵プリキュア-v0.13.0.1-型としても値としても別名を名乗れる-viewpatterns">「名探偵プリキュア！」 <span class="ascii">v0.13.0.1</span> 型としても値としても別名を名乗れる<span class="ascii">:</span> <code>ViewPatterns</code></a>
+<ul>
+<li><a href="#この節は名探偵プリキュアの割と重要なネタバレを含みますまだ観ていない方はご注意ください" title="この節は名探偵プリキュアの割と重要なネタバレを含みますまだ観ていない方はご注意ください">⚠️この節は、「名探偵プリキュア！」の割と重要なネタバレを含みます。まだ観ていない方はご注意ください。</a></li>
+</ul></li>
+<li><a href="#終わりに-未だに残る問題" title="終わりに-未だに残る問題">終わりに — 未だに残る問題</a></li>
+</ul>
+</div>
+</div>
+<h1 id="魔法つかいプリキュアまで-v0.1.0.0-基礎作り"><span class="link-to-here-outer"><a href="#魔法つかいプリキュアまで-v0.1.0.0-基礎作り" title="魔法つかいプリキュアまで-v0.1.0.0-基礎作り"><span class="link-to-here">Link to<br />
+here</span></a></span>「魔法つかいプリキュア！」まで<span class="ascii">: v0.1.0.0</span> 基礎作り</h1>
+<p>今から<span class="ascii">10</span>年前、「魔法つかいプリキュア！」が人気を博していた<span class="ascii">2016</span>年<span class="ascii">12</span>月<span class="ascii">11</span>日に「タイプセーフプリキュア！」の最初のバージョンをリリースしました。「魔法つかいプリキュア！」はシリーズを通しても珍しく、普段の変身フォームに複数のパターンがある、という設定でした<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>。「これだけ複雑で珍しい設定を表現できれば、他のケースもだいたい対応できるだろう」と考え、最初に「魔法つかいプリキュア！」の実装に取り組んだのは今でも覚えています。</p>
+<p>そうした目論見が功を奏し<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>、「プリキュアに変身するキャラクターや変身アイテムなど一つ一つに対して型を定義し、それらの組み合わせで発動する変身や浄化技を定義する」という、今でも通じるタイプセーフプリキュアの基本的な設計がこの時点で確立されました。詳細は下記の記事で解説しています<span class="ascii">:</span></p>
+<p><a href="https://qiita.com/igrep/items/5496fa405fae00b5a737">「タイプセーフプリキュア！」を支える技術 <span class="ascii">#Haskell - Qiita</span></a></p>
+<p>その後<span class="ascii">v0.7.0.1</span>において、<a href="../../posts/2017/typesafe-precure2.html">タイプセーフプリキュア！を支える技術 その<span class="ascii">2</span></a>で紹介したような大きな設計変更をすることになりましたが、本記事の主題である「プリキュアの設定の変化への対応」には当たらないので省略します。</p>
+<h1 id="スタートゥインクルプリキュア-装着したりしなかったり"><span class="link-to-here-outer"><a href="#スタートゥインクルプリキュア-装着したりしなかったり" title="スタートゥインクルプリキュア-装着したりしなかったり"><span class="link-to-here">Link to<br />
+here</span></a></span>「スター☆トゥインクルプリキュア」 装着したりしなかったり</h1>
+<p><span class="ascii">2019</span>年放送開始の「スター☆トゥインクルプリキュア」では、演出上は地味ながらその後も度々現れる、当時のタイプセーフプリキュアの設計では正しく表現できない設定が登場しました。<a href="https://ja.wikipedia.org/w/index.php?title=%E3%82%B9%E3%82%BF%E3%83%BC%E2%98%86%E3%83%88%E3%82%A5%E3%82%A4%E3%83%B3%E3%82%AF%E3%83%AB%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2&amp;oldid=112089209#%E3%82%AD%E3%83%A5%E3%82%A2%E3%82%B3%E3%82%B9%E3%83%A2">具体的に言及している箇所</a>を<span class="ascii">Wikipedia</span>から引用しましょう。キュアコスモの技についての記述です。読者のみなさんは読み取れるでしょうか？</p>
+<blockquote>
+<dl>
+<dt>
+個人技
+</dt>
+<dd class="dd-wikipedia">
+<dl>
+<dt>
+プリキュア・コスモ・シャイニング
+</dt>
+<dd class="dd-wikipedia">
+レインボーパフュームを使って放つキュアコスモの個人技。レインボーパフュームを召喚し、「<strong>レインボーパフューム！行くニャン♡</strong>」と唱えてパフュームを青く輝かせ足元に青い三角のフィールドを作り、トリガーを引いて「<strong>プリキュア！コスモシャイニング！</strong>」と叫んで…（以下略）
+</dd>
+</dl>
+</dd>
+<dt>
+浄化技
+</dt>
+<dd class="dd-wikipedia">
+<dl>
+<dt>
+プリキュア・レインボー・スプラッシュ
+</dt>
+<dd class="dd-wikipedia">
+レインボーパフュームを使って放つキュアコスモの浄化技。レインボーパフュームを召喚し、「<strong>レインボーパフューム！行くニャン♡</strong>」と唱えてプリンセススターカラーペンをセットした後、「<strong>プリンセススターカラーペン！<span class="ascii">(</span>星座名<span class="ascii">)</span>！</strong>」と叫び…（以下略）
+</dd>
+</dl>
+</dd>
+</dl>
+</blockquote>
+<p>お分かり頂けたでしょうか？そう、「プリキュア・レインボー・スプラッシュ」ではレインボーパフュームにプリンセススターカラーペンをセットするのに対し、「プリキュア・コスモ・シャイニング」ではレインボーパフュームにプリンセススターカラーペンをセットしないのです。つまり、同じレインボーパフュームを使う技でも、技の種類によって別のアイテムを装着したり装着しなかったりする、という設定となっていたのです。</p>
+<p>当時のタイプセーフプリキュア<small>（と、知る限りそれより前のプリキュアシリーズ）</small>では、何かしら別のアイテムを装着するアイテムには、必ずそのアイテムを装着した上で技を発動する、という設定しか存在しませんでした。そうした前提の元、当時のタイプセーフプリキュアでは例えば次のように装着するアイテムを型引数として宣言していました<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- モフルンは、装着するアイテムであるリンクルストーンを型引数 `ls` として宣言する</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Mofurun</span> ls <span class="ot">=</span> <span class="dt">Mofurun</span> ls</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- 「魔法つかいプリキュア！」の各種キャラクターのほか...</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Mirai</span>  <span class="ot">=</span> <span class="dt">Mirai</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Riko</span>   <span class="ot">=</span> <span class="dt">Riko</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- ...</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">-- 変身後のプリキュアやその他の変身アイテムは型引数なしで宣言する</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Miracle</span> <span class="ot">=</span> <span class="dt">Miracle</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Magical</span> <span class="ot">=</span> <span class="dt">Magica</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">LinkleStoneDia</span> <span class="ot">=</span> <span class="dt">LinkleStoneDia</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- ...</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">instance</span> <span class="dt">Transformation</span> (<span class="dt">Mirai</span>, <span class="dt">Riko</span>) (<span class="dt">Mofurun</span> <span class="dt">LinkleStoneDia</span>) <span class="kw">where</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">--                                   ^^^^^^^^^^^^^^^^^^^^^^</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">--                               モフルンにリンクルストーンダイヤを</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="co">--                               装着した状態で変身することを表す</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="kw">type</span> <span class="dt">Style</span> (<span class="dt">Mirai</span>, <span class="dt">Riko</span>) (<span class="dt">Mofurun</span> <span class="dt">LinkleStoneDia</span>) <span class="ot">=</span> (<span class="dt">Miracle</span>, <span class="dt">Magical</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- ... 変身時のセリフなどの定義が続く ...</span></span></code></pre></div>
+<p>参考<span class="ascii">:</span> <a href="https://github.com/igrep/typesafe-precure/blob/632148de7e8b5dfbe5a48e4aa7b2ff84fe5c1ac2/src/ACME/PreCure/Textbook/MahoGirls/Types.hs">タイプセーフプリキュアの最初期のバージョンにおける「魔法つかいプリキュア！」の型定義</a></p>
+<p>なぜこのような設計になっていたかというと、当時はそれが直感的だと感じたし、それまでレインボーパフュームのような、アイテムを装着したりしなかったりするアイテムがなかったからです<small>（私の調べ間違いでなければ！）</small>。</p>
+<p>しかし、「スター☆トゥインクルプリキュア」にてその前提が覆されてしまったため、私は悩みました。<span class="ascii">Haskell</span>の型システムの仕様上、型引数を受け取ったり受け取らなかったりする型を定義することは出来ません。止むなく「スター☆トゥインクルプリキュア」を実装した当時のタイプセーフプリキュアでは、「プリキュア・コスモ・シャイニング」は<code>NonItemPurification</code>、すなわち「アイテムを使用しない浄化技」として定義してごまかすことにしました。「プリキュア・コスモ・シャイニング」の浄化技としての位置付けが「スター☆トゥインクルプリキュア」の他のプリキュアが放つ「アイテムを使用しない浄化技」と同じものであったため、ひとまずそれでお茶を濁すことにしたのです。</p>
+<p>この問題を再度取り上げ、真正面から解決することにしたのは、<span class="ascii">2021</span>年放送開始の「トロピカル～ジュ！プリキュア」を実装したとき、<span class="ascii">v0.8.0.1</span>でした。詳細は割愛しますが、<a href="https://github.com/igrep/typesafe-precure/blob/master/CHANGELOG.md#0801">当時の<span class="ascii">CHANGELOG</span></a>や<a href="https://github.com/igrep/typesafe-precure/blob/01273091329d74acd44bcec6455454655fe51b02/src/ACME/PreCure/Textbook/TropicalRouge/Profiles.hs#L168-L181">実装</a>などから察するに、恐らく「トロピカル～ジュ！プリキュア」の「ミックストロピカルスタイル」などの設定を正しく表現するために取り組んだのでしょう<small>（詳しくは本編を観てみてください！今なら配信サイトで観ることもできるはずです！）</small>。</p>
+<p>で、この問題の解決策は至って単純でした。アイテムを装着するかどうかを表す型引数を廃止し、代わりに次のような、「アイテムを装着したアイテム」専用のタプル型を定義する、というものでした<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> a <span class="op">:+:</span> b <span class="ot">=</span> a <span class="op">:+:</span> b</span></code></pre></div>
+<p>ℹ️ <a href="https://github.com/igrep/typesafe-precure/pull/47"><span class="ascii">special item</span>に<span class="ascii">attachment</span>を装着する場合の仕様を変更して、<span class="ascii">attachment</span>を着ける場合と着けない場合がある<span class="ascii">item</span>に対応する <span class="ascii">by igrep · Pull Request #47 · igrep/typesafe-precure</span></a></p>
+<p><span class="ascii">Haskell</span>では、<code>:+:</code>のように、名前が記号で構成された型を定義することが出来ます。大文字始まりか小文字始まりかで値コンストラクターか普通の変数かを区別するように、名前をコロン <code>:</code> で始めることで、型コンストラクターであることを明示することと決まっています<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>。</p>
+<p>この<code>:+:</code>を採用することで、例えば先程のリンクルストーンダイヤを装着したモフルンを使用した変身は次のように定義するようになりました<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 型引数は削除</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Mofurun</span> <span class="ot">=</span> <span class="dt">Mofurun</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- ...</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">instance</span> <span class="dt">Transformation</span> (<span class="dt">Mirai</span>, <span class="dt">Riko</span>) (<span class="dt">Mofurun</span> <span class="op">:+:</span> <span class="dt">LinkleStoneDia</span>) <span class="kw">where</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">--                               モフルンにリンクルストーンダイヤを</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">--                               装着した状態で変身することを表す</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- ...</span></span></code></pre></div>
+<p>少し冗長になってしまいましたが、これによってアイテムをより柔軟に組み合わせることが出来るようになり、レインボーパフュームのような、別のアイテムを装着したりしなかったりするアイテムも正しく表現できるようになりました。</p>
+<p>このようにタイプセーフプリキュアは、「プリキュアの設定を正しく表現する」ことに重きを置いた結果、プリキュア側の変化に応じて思わぬ仕様変更を強いられることもありました。これからも変わりゆくであろうプリキュアの設定にどこまで追従できるか心配ですが、なんとかメンテナンスし続けていきたいと思います😥。</p>
+<h1 id="トロピカルジュプリキュア-v0.8.0.1-毎回変わる台詞への対応"><span class="link-to-here-outer"><a href="#トロピカルジュプリキュア-v0.8.0.1-毎回変わる台詞への対応" title="トロピカルジュプリキュア-v0.8.0.1-毎回変わる台詞への対応"><span class="link-to-here">Link to<br />
+here</span></a></span>「トロピカル～ジュ！プリキュア」 <span class="ascii">v0.8.0.1</span> 毎回変わる台詞への対応</h1>
+<p>「トロピカル～ジュ！プリキュア」を実装した<span class="ascii">v0.8.0.1</span>では、もう一つ大きな仕様変更を行いました<small>（といってもこちらは破壊的変更ではありませんが）</small>。「トロピカル～ジュ！プリキュア」のあの特徴を表現するために、変身時のセリフを一部変更できるようにしたのです<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>members <span class="ot">=</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  ( <span class="dt">Manatsu</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  , <span class="dt">Sango</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  , <span class="dt">Minori</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  , <span class="dt">Asuka</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>items <span class="ot">=</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  ( <span class="dt">TropicalPact</span> <span class="op">:+:</span> <span class="dt">HeartKuruRingCureSummer</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  , <span class="dt">TropicalPact</span> <span class="op">:+:</span> <span class="dt">HeartKuruRingCureCoral</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  , <span class="dt">TropicalPact</span> <span class="op">:+:</span> <span class="dt">HeartKuruRingCurePapaya</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  , <span class="dt">TropicalPact</span> <span class="op">:+:</span> <span class="dt">HeartKuruRingCureFlamingo</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>transformationSpeech members items</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">{- 結果:</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">    [ &quot;プリキュア！トロピカルチェンジ！&quot;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;レッツメイク！キャッチ！&quot;</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;チーク！&quot;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;アイズ！&quot;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ヘアー！&quot;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;リップ！&quot;</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ドレス！&quot;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ときめく常夏！キュアサマー！&quot;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;きらめく宝石！キュアコーラル！&quot;</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ひらめく果実（フルーツ）！キュアパパイア！&quot;</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;はためく翼！キュアフラミンゴ！&quot;</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;はーっ！&quot;</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;4人そろって！&quot;</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;トロピカル〜ジュ！プリキュア！&quot;</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co">    ]</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">-}</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>transformationSpeech (members <span class="op">:&lt;</span> <span class="st">&quot;うわさも吹き飛ぶ！&quot;</span>) items</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co">{- 結果:</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co">    [ &quot;プリキュア！トロピカルチェンジ！&quot;</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;レッツメイク！キャッチ！&quot;</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;チーク！&quot;</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;アイズ！&quot;</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ヘアー！&quot;</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;リップ！&quot;</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ドレス！&quot;</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ときめく常夏！キュアサマー！&quot;</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;きらめく宝石！キュアコーラル！&quot;</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ひらめく果実（フルーツ）！キュアパパイア！&quot;</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;はためく翼！キュアフラミンゴ！&quot;</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;はーっ！&quot;</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;うわさも吹き飛ぶ！&quot;</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;トロピカル〜ジュ！プリキュア！&quot;</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="co">    ]</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="co">-}</span></span></code></pre></div>
+<p>そう、<code>:&lt;</code>という新しい演算子を導入することで、変身時のセリフを一部変更できるようにしました。<code>:&lt;</code>は吹き出しの矢印に見立てて定義した演算子で、プリキュアに変身するキャラクター（のタプル）に対して適用することで、<small>（対応している場合）</small>変身時のセリフの一部を変更することが出来ます。</p>
+<p>「トロピカル～ジュ！プリキュア」では、上記の例以外にも、話の内容に合わせて毎回<code>"トロピカル〜ジュ！プリキュア！"</code>の手前のセリフを変えていて面白かったですよね。これをどうにかしてタイプセーフプリキュアでも表現できないかと考えた結果、<code>:&lt;</code>を導入することにしました。</p>
+<p>実際のところ、変身時のセリフが回によって変わる、という設定は「トロピカル～ジュ！プリキュア」以前にも存在していました。「ドキドキ！プリキュア」です<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>transformationSpeech <span class="dt">Mana</span> (<span class="dt">LovelyCommuneSharuru</span> <span class="op">:+:</span> <span class="dt">CureLoveads</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">{- 結果:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    [ &quot;(シャールルーン！)&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;プリキュア！ラブリンク！&quot;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;(L! O! V! E!)&quot;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;みなぎる愛！ キュアハート！&quot;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;愛を無くした悲しいジコチューさん、このキュアハートが あなたのドキドキ 取り戻してみせる！&quot;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">    ]</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">-}</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>transformationSpeech (<span class="dt">Mana</span> <span class="op">:&lt;</span> <span class="st">&quot;ヤギさん&quot;</span>) (<span class="dt">LovelyCommuneSharuru</span> <span class="op">:+:</span> <span class="dt">CureLoveads</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">{- 結果:</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">    [ &quot;(シャールルーン！)&quot;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;プリキュア！ラブリンク！&quot;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;(L! O! V! E!)&quot;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;みなぎる愛！ キュアハート！&quot;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;愛を無くした悲しいヤギさん、このキュアハートが あなたのドキドキ 取り戻してみせる！&quot;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co">    ]</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co">-}</span></span></code></pre></div>
+<p>👆上記の通り、「ドキドキ！プリキュア」では、キュアハートは変身する際、相手のジコチューの姿に合わせて「愛を無くした悲しい○○さん」とセリフを変えていました。<code>:&lt;</code>を使わない、デフォルトのバージョンの「愛を無くした悲しいジコチューさん、」なんてセリフは本来本編になかったはずですし、最初に実装した当時からモヤモヤを感じていました。「トロピカル～ジュ！プリキュア」をきっかけに<code>:&lt;</code>を導入することで、こうした初期からあった問題にも妥協点を見出せて良かったです😌。</p>
+<h1 id="名探偵プリキュア-v0.13.0.1-型としても値としても別名を名乗れる-viewpatterns"><span class="link-to-here-outer"><a href="#名探偵プリキュア-v0.13.0.1-型としても値としても別名を名乗れる-viewpatterns" title="名探偵プリキュア-v0.13.0.1-型としても値としても別名を名乗れる-viewpatterns"><span class="link-to-here">Link to<br />
+here</span></a></span>「名探偵プリキュア！」 <span class="ascii">v0.13.0.1</span> 型としても値としても別名を名乗れる<span class="ascii">:</span> <code>ViewPatterns</code></h1>
+<hr />
+<h2 id="この節は名探偵プリキュアの割と重要なネタバレを含みますまだ観ていない方はご注意ください"><span class="link-to-here-outer"><a href="#この節は名探偵プリキュアの割と重要なネタバレを含みますまだ観ていない方はご注意ください" title="この節は名探偵プリキュアの割と重要なネタバレを含みますまだ観ていない方はご注意ください"><span class="link-to-here">Link to<br />
+here</span></a></span>⚠️この節は、「名探偵プリキュア！」の割と重要なネタバレを含みます。まだ観ていない方はご注意ください。</h2>
+<hr />
+<p>時は現代まで下って<span class="ascii">2026</span>年<span class="ascii">12</span>月<span class="ascii">7</span>日夜<small>（ちょっと大袈裟な言い方な気もしますが😅）</small>、最新の「名探偵プリキュア！」まで実装した<a href="https://hackage.haskell.org/package/typesafe-precure-0.13.0.1">タイプセーフプリキュア <span class="ascii">v0.13.0.1</span></a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>をリリースしました。</p>
+<p>「名探偵プリキュア！」の実装に際して、これと言って難しい部分はありませんでした。<a href="https://precure.ml/@igrep/117739895993315967">変身時や浄化時に使うマコトジュエルがよく見ると別の種類になっていて思ったよりややこしい</a>なんて問題もありましたが、「劇中で名前が明示されないけど種類が違うアイテム」はこれまでも何度も登場していますし、些細なことです。</p>
+<p>それ以上に特筆すべきことは、史上初めて<code>ViewPatterns</code>を使うことで「小林みくる」の別名を表現できたことです！<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> <span class="dt">Kumi</span> <span class="ot">=</span> <span class="dt">Mikuru</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">pattern</span> <span class="dt">Kumi</span><span class="ot"> ::</span> <span class="dt">Mikuru</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">pattern</span> <span class="dt">Kumi</span> <span class="ot">=</span> <span class="dt">Mikuru</span></span></code></pre></div>
+<p>このように定義することで、型が現れるところでも値が現れるところでも、<code>Mikuru</code>の代わりに<code>Kumi</code>を使うことが出来ます<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Mikuru は Mikuru で、Kumi は Kumi</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Mikuru</span><span class="ot"> ::</span> <span class="dt">Mikuru</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">Mikuru</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Kumi</span><span class="ot"> ::</span> <span class="dt">Kumi</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="dt">Mikuru</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- Mikuru は Kumi でもあり、 Kumi は Mikuru でもある</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Mikuru</span><span class="ot"> ::</span> <span class="dt">Kumi</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="dt">Mikuru</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Kumi</span><span class="ot"> ::</span> <span class="dt">Mikuru</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="dt">Mikuru</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Mikuru</span> <span class="op">==</span> <span class="dt">Kumi</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="dt">True</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- そしていずれも Anna ではない</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Mikuru</span><span class="ot"> ::</span> <span class="dt">Anna</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>interactive<span class="op">&gt;:</span><span class="dv">47</span><span class="op">:</span><span class="dv">1</span><span class="op">:</span> <span class="fu">error</span><span class="op">:</span> [<span class="dt">GHC</span><span class="op">-</span><span class="dv">83865</span>]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    • <span class="dt">Couldn't</span> match expected <span class="kw">type</span> ‘<span class="dt">Anna</span>’ with actual <span class="kw">type</span> ‘<span class="dt">Mikuru</span>’</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    • <span class="dt">In</span> the expression<span class="op">:</span> <span class="dt">Mikuru</span><span class="ot"> ::</span> <span class="dt">Anna</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">In</span> an equation for ‘it’<span class="op">:</span> it <span class="ot">=</span> <span class="dt">Mikuru</span><span class="ot"> ::</span> <span class="dt">Anna</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>ghci<span class="op">&gt;</span> <span class="dt">Kumi</span><span class="ot"> ::</span> <span class="dt">Anna</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>interactive<span class="op">&gt;:</span><span class="dv">48</span><span class="op">:</span><span class="dv">1</span><span class="op">:</span> <span class="fu">error</span><span class="op">:</span> [<span class="dt">GHC</span><span class="op">-</span><span class="dv">83865</span>]</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    • <span class="dt">Couldn't</span> match expected <span class="kw">type</span> ‘<span class="dt">Anna</span>’ with actual <span class="kw">type</span> ‘<span class="dt">Mikuru</span>’</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    • <span class="dt">In</span> the expression<span class="op">:</span> <span class="dt">Kumi</span><span class="ot"> ::</span> <span class="dt">Anna</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>      <span class="dt">In</span> an equation for ‘it’<span class="op">:</span> it <span class="ot">=</span> <span class="dt">Kumi</span><span class="ot"> ::</span> <span class="dt">Anna</span></span></code></pre></div>
+<p>当然、どちらを使っても変身時のセリフは変わりません<span class="ascii">:</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode hs"><code class="sourceCode haskell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>transformationSpeech (<span class="dt">Anna</span>, <span class="dt">Mikuru</span>) (<span class="dt">JewelCureWatch</span> <span class="op">:+:</span> <span class="dt">MakotoJewelCureAnswerTransformation</span>, <span class="dt">JewelCureWatch</span> <span class="op">:+:</span> <span class="dt">MakotoJewelCureMystiqueTransformation</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">{- 結果:</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">    [ &quot;オープン！&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ジュエルキュアウォッチ！&quot;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;プリキュア、ウェイクアップタイム！&quot;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;サン！見つける！&quot;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ロク！向き合う！&quot;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;キュー！奇跡のふたり！&quot;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;クルッと回して、キュートに決めるよ！&quot;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;どんな謎でもはなまる解決！ 名探偵キュアアンサー！&quot;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;重ねた推理で笑顔でジャンプ！ 名探偵キュアミスティック！&quot;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;名探偵プリキュア！&quot;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;私の答え、見せてあげる！&quot;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">    ]</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co">-}</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>transformationSpeech (<span class="dt">Anna</span>, <span class="dt">Kumi</span>) (<span class="dt">JewelCureWatch</span> <span class="op">:+:</span> <span class="dt">MakotoJewelCureAnswerTransformation</span>, <span class="dt">JewelCureWatch</span> <span class="op">:+:</span> <span class="dt">MakotoJewelCureMystiqueTransformation</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co">{- 結果:</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co">    [ &quot;オープン！&quot;</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ジュエルキュアウォッチ！&quot;</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;プリキュア、ウェイクアップタイム！&quot;</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;サン！見つける！&quot;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;ロク！向き合う！&quot;</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;キュー！奇跡のふたり！&quot;</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;クルッと回して、キュートに決めるよ！&quot;</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;どんな謎でもはなまる解決！ 名探偵キュアアンサー！&quot;</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;重ねた推理で笑顔でジャンプ！ 名探偵キュアミスティック！&quot;</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;名探偵プリキュア！&quot;</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="co">    , &quot;私の答え、見せてあげる！&quot;</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="co">    ]</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="co">-}</span></span></code></pre></div>
+<p>このように「名探偵プリキュア！」は<code>ViewPatterns</code>という、これまで私が使ったことがなかった<span class="ascii">GHC</span>の拡張機能を使う機会を提供してくれました。当初「<span class="ascii">GHC</span>のいろいろな機能を試す実験場」という意味合いもあったタイプセーフプリキュアにとって、これは意義深いことです🙇。</p>
+<h1 id="終わりに-未だに残る問題"><span class="link-to-here-outer"><a href="#終わりに-未だに残る問題" title="終わりに-未だに残る問題"><span class="link-to-here">Link to<br />
+here</span></a></span>終わりに — 未だに残る問題</h1>
+<p>以上の通り、タイプセーフプリキュアは様々なプリキュアの設定を<span class="ascii">Haskell</span>の型システムで表現することに成功してきました。しかし、その厳密さにおいて二つの問題があります。</p>
+<p>一つは、<a href="https://github.com/igrep/typesafe-precure/issues/62">こちらの<span class="ascii">issue</span></a>で指摘している、変身時や浄化時に使うアイテムの数の問題です。複数人での変身・浄化の定義において、使用するアイテムをいくつ渡すかという点について、現状、シリーズによって対応が一貫していないのです。でもこれは今から調べて直すのも面倒ですし、多分直さないだろうなぁと思います。</p>
+<p>もう一つは、「<a href="https://haskell.jp/blog/posts/2018/super-precure-monad.html">モナドの新しい力！スーパープリキュアモナド！</a>」で紹介はしたけどついぞ実装しきれなかった、「スーパープリキュアモナド」構想で解決したかった問題です。<code>PreCureMonad</code>という<code>Monad</code>を実装したけれど、変身前後のキャラクターを別々のオブジェクトとして表現せざるを得ず、<code>do</code>式がちょっと不自然なものになってしまっていました。</p>
+<p><span class="ascii">Indexed Monad</span>と型レベルリストを組み合わせることで解決できないかと試み、一部の作品で成功しました。ところがそれを他のプリキュアでも使えるようにするべく、インスタンス定義を<span class="ascii">Template Haskell</span>で自動生成しようとすると型が一意に定まらず、コンパイルエラーになるという問題にハマってしまい、結局断念しました。<span class="ascii">Template Haskell</span>が生成したコードのデバッグが非常に難しかったのです。</p>
+<p>この問題は、いっそのこと<span class="ascii">Lean</span>や<span class="ascii">Rocq</span>、<span class="ascii">Agda</span>のような、型システムがより強力な上、内部<span class="ascii">DSL</span>作りに向いた言語で書き直すことで解決できるのではないかと考えています。これらの言語は独自の構文をその場で定義する機能も充実しているので、敢えて<code>Monad</code>（というか<code>do</code>構文）にこだわらなくても新たに「プリキュアのストーリー」を描く言語を定義できるはずですし。現在<span class="ascii">Lean</span>を少しずつ勉強しているので、習作としてちょうどいいかも知れません。</p>
+<p>そんな感じで、<span class="ascii">2027</span>年も「タイプセーフプリキュア！」をよろしくお願いします！<br />
+<span class="ascii">hask(_ _)eller</span></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>パッケージ名としては「<span class="ascii">typesafe-precure</span>」ですが、記事中では「タイプセーフプリキュア！」、あるいは感嘆符を省略して「タイプセーフプリキュア」と表記します。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>今思い起こせば「ハピネスチャージプリキュア！」のフォームチェンジ（「チェリーフラメンコ」、「シャーベットバレエ」など）も近いのでは？という気もしてきますが、当時はそこまで考えが及びませんでした。詳しくはもう忘れてしまいましたが、恐らく各種プリカードを型として定義すれば実装できるでしょうし、気が向いたらやってみるのもよいでしょう。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>まあ、他のシリーズから始めたとしても多分同じような設計になってはいたと思いますが…。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/type_operators.html#type-operators"><code>TypeOperators</code>言語拡張</a>を有効にしている場合、この限りではありません。<code>TypeOperators</code>は<code>GHC2021</code>以降に含まれているので、最早デフォルトの<span class="ascii">GHC</span>ではこの記述は間違いといってもいいでしょう。プリキュアだけでなく、<span class="ascii">Haskell</span>も変わっていくのですね。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>ずっと<span class="ascii">Hackage</span>上でのドキュメントのビルドに失敗しているので、<span class="ascii">Hackage</span>へリンクを張る意味はあまりないのですが、まあ一応。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+            </div>
+        </div>
+        <div id="post-navigation" class="row" style="margin-top: 20px;">
+            <div class="col-lg-offset-2 col-lg-3 col-md-offset-1 col-md-4 col-xs-4">
+                
+            </div>
+            <div class="col-lg-2 col-md-2 col-xs-4 text-center">
+                <a href="../../" lang="ja">トップに戻る</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-xs-4">
+                
+                <a href="../../posts/2025/wai-sample.html" style="margin-left: auto;" lang="ja">簡単なHaskellのみでServant並に高機能なライブラリーを作ろうとした振り返り</a>
+                <i class="glyphicon glyphicon-chevron-right" aria-hidden="true" style="margin-left: 5px;"></i>
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    <ul class="list-inline text-center">
+                        <li>
+                            <a href="https://github.com/haskell-jp/blog">
+                                <span class="fa-stack fa-lg">
+                                    <i class="fa fa-circle fa-stack-2x"></i>
+                                    <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="text-muted notice text-center"> <br /><span class="author">&copy; YAMAMOTO Yuji 2026</span> <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja"><img alt="クリエイティブ・コモンズ・ライセンス" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a></div>
+                    <div class="text-muted notice text-center">この作品は<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">クリエイティブ・コモンズ 表示 4.0 国際 ライセンス</a>の下に提供されています。</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="../../js/jquery.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="../../js/bootstrap.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="../../js/clean-blog.js"></script>
+
+</body>
+
+</html>
