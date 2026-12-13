@@ -61,7 +61,7 @@ jobs:
         path: ~/project
     - add_ssh_keys:
         fingerprints:
-          - "SHA256:CAud8872TXYYGZdr+Bi5JzX9016uh0cJ91Q43HhjKwg"
+          - "SHA256:jHOGJRepc3zuREkAUamhh6IU6FnHak0adfGFi2Th9YQ"
     - run: apt update
     - run: apt install -y make ssh-client
     - attach_workspace:
