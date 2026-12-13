@@ -5,7 +5,7 @@ headingBackgroundImage: ../img/background.png
 headingDivClass: post-heading
 author: YAMAMOTO Yuji
 postedBy: <a href="http://the.igreque.info/">YAMAMOTO Yuji(@igrep)</a>
-date: December 12, 2026
+date: December 13, 2026
 tags:
 ...
 ---
