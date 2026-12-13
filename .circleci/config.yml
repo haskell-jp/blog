@@ -55,7 +55,7 @@ jobs:
 
   deploy:
     docker:
-    - image: haskell:9.10.3-slim-bullseye
+    - image: haskell:9.10.3-slim-bookworm
     steps:
     - checkout:
         path: ~/project
